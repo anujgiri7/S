@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NiftyBot — Login Successful</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0b0f1a;color:#e8edf5;font-family:-apple-system,sans-serif;
+     min-height:100vh;display:flex;flex-direction:column;align-items:center;
+     justify-content:center;padding:20px;}
+.card{background:#111827;border:1px solid rgba(0,212,170,.2);border-radius:14px;
+      padding:36px 28px;width:100%;max-width:400px;text-align:center;}
+.check{font-size:64px;margin-bottom:20px;animation:pop .4s ease;}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+h2{font-family:'Courier New',monospace;font-size:18px;color:#00d4aa;margin-bottom:8px;}
+.sub{font-size:12px;color:#6b7a96;font-family:'Courier New',monospace;margin-bottom:24px;line-height:1.6;}
+.time{font-family:'Courier New',monospace;font-size:11px;color:#4f8ef7;margin-bottom:28px;}
+.btns{display:flex;gap:10px;}
+.btn{flex:1;padding:12px;border:none;border-radius:7px;font-size:12px;font-weight:700;
+     cursor:pointer;font-family:'Courier New',monospace;}
+.btn-live{background:#00d4aa;color:#000;}
+.btn-live:hover{background:#00bfa0;}
+.btn-paper{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#f59e0b;}
+.btn-paper:hover{background:rgba(245,158,11,.25);}
+.redirect{margin-top:18px;font-size:11px;font-family:'Courier New',monospace;color:#6b7a96;}
+.bar{height:3px;background:#1a2235;border-radius:2px;margin-top:10px;overflow:hidden;}
+.bar-fill{height:100%;background:#00d4aa;width:0%;transition:width 5s linear;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="check">&#x2705;</div>
+  <h2>Zerodha Connected!</h2>
+  <div class="sub">
+    Access token saved automatically.<br>
+    Bot is now live with real market data.
+  </div>
+  <div class="time" id="loginTime">Connected at &ndash;</div>
+  <div class="btns">
+    <button class="btn btn-live" onclick="go('/')">
+      Live Dashboard
+    </button>
+    <button class="btn btn-paper" onclick="go('/paper')">
+      Paper Dashboard
+    </button>
+  </div>
+  <div class="redirect">Auto-redirecting in <span id="countdown">5</span>s...</div>
+  <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+</div>
+
+<script>
+function go(path) { window.location.href = path; }
+
+const ist = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Kolkata'}));
+const p   = n => String(n).padStart(2, '0');
+document.getElementById('loginTime').textContent =
+  `Connected at ${p(ist.getHours())}:${p(ist.getMinutes())}:${p(ist.getSeconds())} IST`;
+
+// Fetch mode to decide which dashboard to auto-redirect to
+async function getMode() {
+  try {
+    const r = await fetch('/api/paper/mode');
+    const d = await r.json();
+    return d.paper_mode ? '/paper' : '/';
+  } catch { return '/'; }
+}
+
+let n = 5;
+setTimeout(() => { document.getElementById('barFill').style.width = '100%'; }, 50);
+
+getMode().then(dest => {
+  const iv = setInterval(() => {
+    n--;
+    document.getElementById('countdown').textContent = n;
+    if (n <= 0) { clearInterval(iv); go(dest); }
+  }, 1000);
+});
+</script>
+</body>
+</html>

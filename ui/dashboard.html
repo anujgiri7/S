@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nifty Bot Dashboard</title>
+<style>
+:root{--bg:#0b0f1a;--bg2:#111827;--bg3:#1a2235;--bd:rgba(255,255,255,.07);
+  --text:#e8edf5;--muted:#6b7a96;--green:#00d4aa;--red:#ff4d6d;
+  --amber:#f5a623;--blue:#4f8ef7;--purple:#a78bfa;
+  --mono:'Courier New',monospace;--sans:-apple-system,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+    height:48px;background:var(--bg2);border-bottom:1px solid var(--bd);
+    position:sticky;top:0;z-index:100;}
+.logo{font-family:var(--mono);font-size:12px;color:var(--green);font-weight:700;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.dot.off{background:var(--muted);animation:none;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.clock{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--bg3);
+       padding:3px 8px;border-radius:4px;border:1px solid var(--bd);}
+main{padding:12px 14px 60px;max-width:1200px;margin:0 auto;}
+
+/* MORNING PANEL */
+.mpanel{background:var(--bg2);border:2px solid rgba(167,139,250,.3);border-radius:10px;
+        padding:16px;margin-bottom:14px;}
+.ptitle{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+        color:var(--purple);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.sub-status{font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:3px;
+            margin-left:auto;}
+.ok{background:rgba(0,212,170,.12);color:var(--green);border:1px solid rgba(0,212,170,.25);}
+.notok{background:rgba(255,77,109,.12);color:var(--red);border:1px solid rgba(255,77,109,.25);}
+
+/* ZONE GRID */
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.zblock{background:var(--bg3);border-radius:8px;padding:12px;border:1px solid var(--bd);}
+.zblock.demand{border-left:3px solid var(--green);}
+.zblock.supply{border-left:3px solid var(--red);}
+.zblock.grey{opacity:.35;}
+.zbtitle{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;
+         margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.sbadge{font-size:9px;padding:1px 6px;border-radius:2px;font-weight:700;}
+.s1{background:rgba(0,212,170,.2);color:var(--green);}
+.s2{background:rgba(245,166,35,.2);color:var(--amber);}
+.zrow{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
+.zlbl{font-size:10px;color:var(--muted);font-family:var(--mono);min-width:58px;}
+.zinput{flex:1;background:var(--bg2);border:1px solid var(--bd);border-radius:5px;
+        padding:6px 10px;color:var(--text);font-family:var(--mono);font-size:13px;
+        font-weight:600;text-align:center;}
+.zinput:focus{outline:none;}
+.zinput.di:focus{border-color:var(--green);}
+.zinput.si:focus{border-color:var(--red);}
+.zinput::placeholder{color:var(--muted);font-weight:400;font-size:11px;}
+
+/* NOTES ROW */
+.nrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.nblock{background:var(--bg3);border-radius:8px;padding:12px;border:1px solid var(--bd);}
+.nbtitle{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;
+         color:var(--muted);margin-bottom:8px;}
+textarea{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:5px;
+         padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:11px;
+         resize:none;line-height:1.5;}
+textarea:focus{outline:none;}
+textarea.zn:focus{border-color:var(--purple);}
+textarea.sn:focus{border-color:var(--amber);}
+textarea::placeholder{color:var(--muted);}
+.sbtns{display:flex;gap:8px;margin-bottom:8px;}
+.sbtn{flex:1;padding:7px;border-radius:5px;border:1px solid var(--bd);background:var(--bg2);
+      color:var(--muted);cursor:pointer;font-size:11px;font-family:var(--mono);
+      font-weight:600;text-align:center;}
+.sbtn.POSITIVE{background:rgba(0,212,170,.15);border-color:var(--green);color:var(--green);}
+.sbtn.NEGATIVE{background:rgba(255,77,109,.15);border-color:var(--red);color:var(--red);}
+.sbtn.NEUTRAL{background:rgba(245,166,35,.15);border-color:var(--amber);color:var(--amber);}
+
+/* ACTION ROW */
+.arow{display:flex;gap:10px;align-items:flex-start;}
+.btn-sub{padding:10px 28px;background:var(--purple);border:none;border-radius:6px;
+         color:#fff;cursor:pointer;font-size:12px;font-weight:700;font-family:var(--mono);}
+.flipblock{flex:1;background:var(--bg3);border-radius:6px;padding:10px;border:1px solid var(--bd);}
+.fliptitle{font-size:10px;font-family:var(--mono);color:var(--amber);text-transform:uppercase;
+           letter-spacing:.06em;margin-bottom:6px;}
+.fliprow{display:flex;gap:8px;}
+.btn-flip{padding:6px 14px;background:rgba(245,166,35,.15);border:1px solid var(--amber);
+          border-radius:5px;color:var(--amber);cursor:pointer;font-size:11px;
+          font-family:var(--mono);font-weight:600;white-space:nowrap;}
+
+/* TICKER */
+.ticker{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;
+        padding:10px 14px;display:flex;align-items:center;gap:20px;
+        margin-bottom:12px;overflow-x:auto;scrollbar-width:none;}
+.ticker::-webkit-scrollbar{display:none;}
+.ti{display:flex;flex-direction:column;gap:2px;min-width:fit-content;}
+.tin{font-size:9px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;}
+.tiv{font-family:var(--mono);font-size:14px;font-weight:600;}
+.tic{font-size:10px;font-family:var(--mono);}
+.tsep{width:1px;height:28px;background:var(--bd);flex-shrink:0;}
+
+/* SIGNAL HERO */
+.shero{border-radius:10px;padding:16px;margin-bottom:12px;
+       border:1px solid var(--bd);background:var(--bg2);}
+.sdec{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1;margin-bottom:5px;}
+.sinst{font-family:var(--mono);font-size:14px;margin-bottom:6px;}
+.srsn{font-size:11px;color:var(--muted);line-height:1.5;max-width:500px;}
+.slvls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+.sli{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;}
+.sll{font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;margin-bottom:3px;}
+.slv{font-family:var(--mono);font-size:14px;font-weight:600;}
+.reasoning{margin-top:10px;background:var(--bg3);border:1px solid var(--bd);border-radius:6px;
+           padding:10px;font-size:11px;color:var(--muted);line-height:1.7;
+           max-height:90px;overflow-y:auto;font-family:var(--mono);}
+.sbadges{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.badge{font-size:10px;font-family:var(--mono);padding:3px 9px;border-radius:3px;font-weight:600;}
+
+/* ZONE STATUS */
+.zstat{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;
+       overflow:hidden;margin-bottom:12px;}
+.zsh{padding:10px 14px;border-bottom:1px solid var(--bd);
+     display:flex;align-items:center;justify-content:space-between;}
+.zct{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);}
+.zsb{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.zss{display:flex;flex-direction:column;gap:6px;}
+.zst{font-size:10px;font-family:var(--mono);text-transform:uppercase;
+     letter-spacing:.06em;color:var(--muted);margin-bottom:4px;}
+.zz{padding:8px 10px;border-radius:6px;border:1px solid var(--bd);}
+.zz.a1{border-color:rgba(0,212,170,.4);background:rgba(0,212,170,.05);}
+.zz.a2{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.05);}
+.zz.a3{border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.05);}
+.zz.a4{border-color:rgba(245,166,35,.35);background:rgba(245,166,35,.04);}
+.zz.grey{opacity:.3;background:var(--bg3);}
+.zzs{font-size:10px;font-family:var(--mono);font-weight:700;margin-bottom:2px;}
+.zzr{font-family:var(--mono);font-size:13px;font-weight:600;}
+.zzd{font-size:10px;color:var(--muted);margin-top:2px;}
+.znote{padding:8px 10px;background:var(--bg3);border-radius:6px;border:1px solid var(--bd);
+       font-size:11px;font-family:var(--mono);color:var(--muted);line-height:1.5;
+       grid-column:1/-1;}
+.fliplog{padding:6px 10px;background:rgba(245,166,35,.07);border-radius:5px;
+         border:1px solid rgba(245,166,35,.2);font-size:10px;font-family:var(--mono);
+         color:var(--amber);grid-column:1/-1;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;overflow:hidden;}
+.ch{padding:10px 14px;border-bottom:1px solid var(--bd);
+    display:flex;align-items:center;justify-content:space-between;}
+.ct{font-size:10px;font-family:var(--mono);text-transform:uppercase;
+    letter-spacing:.07em;color:var(--muted);}
+.cb{padding:14px;}
+.ci{background:var(--bg3);border:1px solid var(--bd);border-radius:5px;padding:8px;}
+.cil{font-size:10px;color:var(--muted);font-family:var(--mono);}
+.civ{font-family:var(--mono);font-size:13px;font-weight:600;margin-top:2px;}
+
+/* PREMIUM PULSE */
+.ppulse{background:var(--bg2);border:1px solid rgba(79,142,247,.2);border-radius:8px;
+        padding:10px 14px;display:flex;align-items:center;gap:20px;margin-bottom:12px;
+        flex-wrap:wrap;}
+.pptitle{font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;
+         color:var(--blue);white-space:nowrap;}
+.ppitem{display:flex;flex-direction:column;gap:2px;min-width:fit-content;}
+.ppn{font-size:9px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;}
+.ppv{font-family:var(--mono);font-size:15px;font-weight:700;}
+.ppc{font-size:11px;font-family:var(--mono);font-weight:600;}
+.ppsep{width:1px;height:32px;background:var(--bd);flex-shrink:0;}
+.pptime{font-size:9px;color:var(--muted);font-family:var(--mono);margin-left:auto;white-space:nowrap;}
+
+/* TRAILING SL */
+.tsl-card{background:var(--bg2);border:1px solid rgba(0,212,170,.2);
+          border-radius:8px;margin-bottom:12px;overflow:hidden;}
+.tsl-header{padding:10px 14px;border-bottom:1px solid var(--bd);
+            display:flex;align-items:center;justify-content:space-between;
+            background:rgba(0,212,170,.04);}
+.tsl-body{padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.tsl-item{background:var(--bg3);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;}
+.tsl-label{font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;}
+.tsl-val{font-family:var(--mono);font-size:14px;font-weight:700;margin-top:3px;}
+
+/* RISK GATE */
+.gc{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;
+    background:var(--bg3);border-radius:5px;border:1px solid var(--bd);margin-bottom:5px;}
+.gcl{display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);}
+.gcr{font-size:11px;font-family:var(--mono);font-weight:600;}
+.go{background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);
+    color:var(--green);padding:10px;border-radius:6px;text-align:center;
+    font-family:var(--mono);font-size:12px;font-weight:700;margin-top:8px;}
+.nogo{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.25);
+      color:var(--red);padding:10px;border-radius:6px;text-align:center;
+      font-family:var(--mono);font-size:12px;font-weight:700;margin-top:8px;}
+
+/* TRADE LOG */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{text-align:left;font-size:10px;font-family:var(--mono);color:var(--muted);
+        text-transform:uppercase;padding:0 10px 8px;border-bottom:1px solid var(--bd);}
+.tbl td{padding:8px 10px;font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--bd);}
+.tbl tr:last-child td{border-bottom:none;}
+.chip{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600;}
+
+@media(max-width:768px){
+  .zgrid,.nrow,.g2,.g3{grid-template-columns:1fr;}
+  .slvls{grid-template-columns:1fr 1fr;}
+  .tsl-body{grid-template-columns:1fr 1fr;}
+  .zsb{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NIFTY<span style="color:var(--muted)">BOT</span> ▸ GTF+AI</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a id="zerodhaBadge" href="/login" style="display:flex;align-items:center;gap:5px;
+      padding:4px 10px;border-radius:5px;font-size:11px;font-family:var(--mono);font-weight:700;
+      text-decoration:none;border:1px solid rgba(255,77,109,.4);background:rgba(255,77,109,.12);
+      color:var(--red);">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;" id="zDot"></span>
+      <span id="zLabel">ZERODHA ✕</span>
+    </a>
+    <button onclick="switchToPaper()" style="padding:5px 14px;background:rgba(167,139,250,.15);
+      border:1px solid var(--purple);border-radius:5px;color:var(--purple);cursor:pointer;
+      font-size:11px;font-family:var(--mono);font-weight:600;">📄 Paper Trading</button>
+    <button onclick="downloadDaySummary()" id="dlBtn" style="padding:5px 14px;background:rgba(79,142,247,.15);
+      border:1px solid var(--blue);border-radius:5px;color:var(--blue);cursor:pointer;
+      font-size:11px;font-family:var(--mono);font-weight:600;">⬇ Day Summary</button>
+    <button onclick="downloadClaudeLog(this)" id="dlClaudeBtn" style="padding:5px 14px;background:rgba(167,139,250,.12);
+      border:1px solid rgba(167,139,250,.5);border-radius:5px;color:var(--purple);cursor:pointer;
+      font-size:11px;font-family:var(--mono);font-weight:600;">⬇ Claude Log</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div class="dot" id="mktDot"></div>
+      <span id="mktLabel" style="color:var(--muted);font-size:11px;font-family:var(--mono)">CHECKING</span>
+    </div>
+    <div class="clock" id="clockEl">--:--:--</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ MORNING INPUT PANEL ═══ -->
+<div class="mpanel">
+  <div class="ptitle">
+    📍 Morning Input — Submit by 9:00 AM
+    <span class="sub-status notok" id="zoneStatus">Not submitted</span>
+  </div>
+
+  <!-- ZONE BOXES -->
+  <div class="zgrid">
+    <!-- STRONGEST DEMAND -->
+    <div class="zblock demand" id="sdBlock">
+      <div class="zbtitle">
+        <span style="color:var(--green)">▲ DEMAND ZONES</span>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:10px;font-family:var(--mono);color:var(--green);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+          <span class="sbadge s1">STRONGEST</span>
+          <span style="color:var(--muted)">Highest conviction buy</span>
+        </div>
+        <div class="zrow">
+          <span class="zlbl">Proximal</span>
+          <input class="zinput di" id="sdProx" placeholder="e.g. 23500" type="number"/>
+        </div>
+        <div class="zrow" style="margin-top:6px;">
+          <span class="zlbl">Distal</span>
+          <input class="zinput di" id="sdDist" placeholder="e.g. 23400" type="number"/>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-family:var(--mono);color:var(--amber);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+          <span class="sbadge s2">STRONG</span>
+          <span style="color:var(--muted)">Secondary buy zone</span>
+        </div>
+        <div class="zrow">
+          <span class="zlbl">Proximal</span>
+          <input class="zinput di" id="strdProx" placeholder="e.g. 23700" type="number"/>
+        </div>
+        <div class="zrow" style="margin-top:6px;">
+          <span class="zlbl">Distal</span>
+          <input class="zinput di" id="strdDist" placeholder="e.g. 23600" type="number"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRONGEST SUPPLY -->
+    <div class="zblock supply" id="ssBlock">
+      <div class="zbtitle">
+        <span style="color:var(--red)">▼ SUPPLY ZONES</span>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-size:10px;font-family:var(--mono);color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+          <span class="sbadge s1" style="background:rgba(255,77,109,.2);color:var(--red);">STRONGEST</span>
+          <span style="color:var(--muted)">Highest conviction sell</span>
+        </div>
+        <div class="zrow">
+          <span class="zlbl">Proximal</span>
+          <input class="zinput si" id="ssProx" placeholder="e.g. 24500" type="number"/>
+        </div>
+        <div class="zrow" style="margin-top:6px;">
+          <span class="zlbl">Distal</span>
+          <input class="zinput si" id="ssDist" placeholder="e.g. 24600" type="number"/>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-family:var(--mono);color:var(--amber);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+          <span class="sbadge s2">STRONG</span>
+          <span style="color:var(--muted)">Secondary sell zone</span>
+        </div>
+        <div class="zrow">
+          <span class="zlbl">Proximal</span>
+          <input class="zinput si" id="strsProx" placeholder="e.g. 24200" type="number"/>
+        </div>
+        <div class="zrow" style="margin-top:6px;">
+          <span class="zlbl">Distal</span>
+          <input class="zinput si" id="strsDist" placeholder="e.g. 24300" type="number"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FII / DII ROW -->
+  <div style="background:var(--bg3);border-radius:8px;padding:12px;border:1px solid var(--bd);margin-bottom:10px;">
+    <div style="font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#4f8ef7;margin-bottom:10px;">
+      📊 FII / DII — Enter once every morning (₹ Crore, use – for selling)
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+      <div>
+        <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:4px;">FII Buy (Cr)</div>
+        <input id="fiiBuy" type="number" placeholder="e.g. 4500"
+          style="width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:5px;padding:6px 10px;color:var(--green);font-family:var(--mono);font-size:13px;font-weight:600;text-align:center;"/>
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:4px;">FII Sell (Cr)</div>
+        <input id="fiiSell" type="number" placeholder="e.g. 3200"
+          style="width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:5px;padding:6px 10px;color:var(--red);font-family:var(--mono);font-size:13px;font-weight:600;text-align:center;"/>
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:4px;">DII Buy (Cr)</div>
+        <input id="diiBuy" type="number" placeholder="e.g. 2100"
+          style="width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:5px;padding:6px 10px;color:var(--green);font-family:var(--mono);font-size:13px;font-weight:600;text-align:center;"/>
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:4px;">DII Sell (Cr)</div>
+        <input id="diiSell" type="number" placeholder="e.g. 800"
+          style="width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:5px;padding:6px 10px;color:var(--red);font-family:var(--mono);font-size:13px;font-weight:600;text-align:center;"/>
+      </div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:6px;">
+      FII Net = Buy − Sell &nbsp;|&nbsp; DII Net = Buy − Sell &nbsp;|&nbsp; Sent to Claude AI for sentiment scoring
+    </div>
+  </div>
+
+  <!-- NOTES ROW -->
+  <div class="nrow">
+    <div class="nblock">
+      <div class="nbtitle" style="color:var(--purple);">Zone Note — Today's Trading Plan</div>
+      <textarea class="zn" id="zoneNote" rows="4"
+        placeholder="e.g. Buy call only at strongest demand 23500. If market gives 100 pts from strong demand 23700 and comes back down, that level becomes supply. Watch for put at 23700 on bounce..."></textarea>
+    </div>
+    <div class="nblock">
+      <div class="nbtitle" style="color:var(--amber);">Sentiment + Geopolitical</div>
+      <div class="sbtns">
+        <button class="sbtn" id="btnP" onclick="setSent('POSITIVE')">Positive</button>
+        <button class="sbtn" id="btnN" onclick="setSent('NEUTRAL')">Neutral</button>
+        <button class="sbtn" id="btnNeg" onclick="setSent('NEGATIVE')">Negative</button>
+      </div>
+      <textarea class="sn" id="sentNote" rows="3"
+        placeholder="e.g. RBI policy today, wait after 11 AM. Geopolitical tension — prefer puts. US markets fell 1.5%..."></textarea>
+    </div>
+  </div>
+
+  <!-- ACTION ROW -->
+  <div class="arow">
+    <button class="btn-sub" onclick="submitAll()">Submit Zones + Sentiment</button>
+    <div class="flipblock">
+      <div class="fliptitle">⚡ Intraday Zone Flip Command</div>
+      <div class="fliprow">
+        <textarea id="flipNote" rows="1" style="background:var(--bg2);border:1px solid var(--bd);border-radius:5px;padding:5px 10px;color:var(--text);font-family:var(--mono);font-size:11px;resize:none;flex:1;"
+          placeholder="e.g. Strong demand 23700 broken, now acting as supply. Stop buying calls."></textarea>
+        <button class="btn-flip" onclick="sendFlip()">Send</button>
+      </div>
+      <div id="flipLog" style="margin-top:6px;font-size:10px;font-family:var(--mono);color:var(--muted);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ti"><div class="tin">Nifty 50</div><div class="tiv" id="tNifty">–</div><div class="tic" id="tNiftyC">–</div></div>
+  <div class="tsep"></div>
+  <div class="ti"><div class="tin">India VIX</div><div class="tiv" id="tVix">–</div><div class="tic" id="tVixC">–</div></div>
+  <div class="tsep"></div>
+  <div class="ti"><div class="tin">Support</div><div class="tiv" id="tSup" style="color:var(--green)">–</div><div class="tic" style="color:var(--muted)">Your zone</div></div>
+  <div class="tsep"></div>
+  <div class="ti"><div class="tin">Resistance</div><div class="tiv" id="tRes" style="color:var(--red)">–</div><div class="tic" style="color:var(--muted)">Your zone</div></div>
+  <div class="tsep"></div>
+  <div class="ti"><div class="tin">PCR</div><div class="tiv" id="tPcr">–</div><div class="tic" id="tPcrS">–</div></div>
+  <div class="tsep"></div>
+  <div class="ti"><div class="tin">Max Pain</div><div class="tiv" id="tMp">–</div><div class="tic" style="color:var(--muted)">OI ref</div></div>
+  <div class="tsep"></div>
+  <div class="ti"><div class="tin">Scans</div><div class="tiv" id="tScans">–</div><div class="tic" id="tLastScan">–</div></div>
+</div>
+
+<!-- CLAUDE USAGE STRIP -->
+<div id="usageStrip" style="background:var(--bg3);border:1px solid rgba(245,166,35,.2);border-radius:6px;padding:8px 14px;display:flex;align-items:center;gap:20px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;">
+  <span style="font-size:9px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--amber);white-space:nowrap;">🤖 Claude API</span>
+  <div style="width:1px;height:22px;background:var(--bd);flex-shrink:0;"></div>
+  <div style="display:flex;flex-direction:column;gap:1px;min-width:fit-content;">
+    <div style="font-size:9px;color:var(--muted);font-family:var(--mono);">CALLS TODAY</div>
+    <div style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--amber);" id="uCallsToday">–</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1px;min-width:fit-content;">
+    <div style="font-size:9px;color:var(--muted);font-family:var(--mono);">COST TODAY</div>
+    <div style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--amber);" id="uCostToday">–</div>
+  </div>
+  <div style="width:1px;height:22px;background:var(--bd);flex-shrink:0;"></div>
+  <div style="display:flex;flex-direction:column;gap:1px;min-width:fit-content;">
+    <div style="font-size:9px;color:var(--muted);font-family:var(--mono);">CALLS THIS MONTH</div>
+    <div style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);" id="uCallsMonth">–</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1px;min-width:fit-content;">
+    <div style="font-size:9px;color:var(--muted);font-family:var(--mono);">COST THIS MONTH</div>
+    <div style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);" id="uCostMonth">–</div>
+  </div>
+</div>
+
+<!-- PREMIUM PULSE (ATM premium change every 60s) -->
+<div class="ppulse" id="ppulseCard">
+  <span class="pptitle">⚡ ATM Premium Pulse <span style="color:var(--muted);font-weight:400;">(60s)</span></span>
+  <div class="ppsep"></div>
+  <div class="ppitem">
+    <div class="ppn">ATM Strike</div>
+    <div class="ppv" id="ppAtm" style="color:var(--blue)">–</div>
+  </div>
+  <div class="ppsep"></div>
+  <div class="ppitem">
+    <div class="ppn">CE Premium</div>
+    <div class="ppv" id="ppCeLtp" style="color:var(--green)">–</div>
+    <div class="ppc" id="ppCeChg">–</div>
+  </div>
+  <div class="ppsep"></div>
+  <div class="ppitem">
+    <div class="ppn">PE Premium</div>
+    <div class="ppv" id="ppPeLtp" style="color:var(--red)">–</div>
+    <div class="ppc" id="ppPeChg">–</div>
+  </div>
+  <div class="pptime" id="ppTime">–</div>
+</div>
+
+<!-- TRADING STATUS BADGE -->
+<div id="tradingBadge" style="border-radius:8px;padding:14px 18px;margin-bottom:12px;display:flex;align-items:center;gap:12px;background:rgba(255,77,109,.1);border:2px solid rgba(255,77,109,.35);">
+  <span style="font-size:18px;" id="tradingBadgeIcon">🔴</span>
+  <div>
+    <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);" id="tradingBadgeTitle">TRADING DISABLED</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px;" id="tradingBadgeSubtitle">Submit your zones and sentiment above to start trading today</div>
+  </div>
+</div>
+
+<!-- SIGNAL HERO -->
+<div class="shero" id="shero">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div>
+      <div class="sdec" id="sigDec" style="color:var(--muted)">WAITING FOR DATA</div>
+      <div class="sinst" id="sigInst" style="color:var(--muted)">–</div>
+      <div class="srsn" id="sigRsn">Bot scanning market...</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+      <div class="badge" id="sigConf" style="background:rgba(255,255,255,.05);color:var(--muted)">–</div>
+      <div class="badge" id="sigSc" style="background:rgba(255,255,255,.05);color:var(--muted)">–</div>
+      <div class="badge" id="sigRR" style="background:rgba(255,255,255,.05);color:var(--muted)">R:R –</div>
+    </div>
+  </div>
+  <div class="slvls">
+    <div class="sli"><div class="sll">Entry</div><div class="slv" id="sigEntry">–</div></div>
+    <div class="sli"><div class="sll">Stop Loss</div><div class="slv" id="sigSL" style="color:var(--red)">–</div></div>
+    <div class="sli"><div class="sll">Target</div><div class="slv" id="sigTgt" style="color:var(--green)">–</div></div>
+    <div class="sli"><div class="sll">Risk → Reward</div><div class="slv" id="sigRW">–</div></div>
+  </div>
+  <div class="reasoning" id="sigReasoning">Waiting for first scan...</div>
+  <div class="sbadges" id="sigBadges"></div>
+</div>
+
+<!-- TRAILING SL CARD -->
+<div class="tsl-card" id="tslCard" style="display:none;">
+  <div class="tsl-header">
+    <span style="font-size:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--green);">Active Position — Trailing SL</span>
+    <span class="badge" id="tslStage" style="background:rgba(0,212,170,.1);color:var(--green);border:1px solid rgba(0,212,170,.2);">Stage 1</span>
+  </div>
+  <div class="tsl-body">
+    <div class="tsl-item"><div class="tsl-label">Entry Premium</div><div class="tsl-val" id="tslEntry">–</div></div>
+    <div class="tsl-item"><div class="tsl-label">Live Premium</div><div class="tsl-val" id="tslLive" style="color:var(--green)">–</div></div>
+    <div class="tsl-item"><div class="tsl-label">Current SL</div><div class="tsl-val" id="tslSL" style="color:var(--red)">–</div></div>
+    <div class="tsl-item"><div class="tsl-label">Current Target</div><div class="tsl-val" id="tslTgt" style="color:var(--green)">–</div></div>
+    <div class="tsl-item"><div class="tsl-label">Locked Profit</div><div class="tsl-val" id="tslLocked" style="color:var(--amber)">–</div></div>
+  </div>
+</div>
+
+<!-- ZONE STATUS -->
+<div class="zstat">
+  <div class="zsh">
+    <span class="zct">Your zones today</span>
+    <span class="badge" id="zstatBadge" style="background:rgba(255,255,255,.05);color:var(--muted);font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:3px;">–</span>
+  </div>
+  <div class="zsb">
+    <div class="zss">
+      <div class="zst" style="color:var(--green);">▲ Demand zones</div>
+      <div class="zz a1" id="zSD">
+        <div class="zzs" style="color:var(--green);">STRONGEST DEMAND</div>
+        <div class="zzr" id="zSDr">– / –</div>
+        <div class="zzd" id="zSDd">–</div>
+      </div>
+      <div class="zz a2" id="zStD">
+        <div class="zzs" style="color:var(--amber);">STRONG DEMAND</div>
+        <div class="zzr" id="zStDr">– / –</div>
+        <div class="zzd" id="zStDd">–</div>
+      </div>
+    </div>
+    <div class="zss">
+      <div class="zst" style="color:var(--red);">▼ Supply zones</div>
+      <div class="zz a3" id="zSS">
+        <div class="zzs" style="color:var(--red);">STRONGEST SUPPLY</div>
+        <div class="zzr" id="zSSr">– / –</div>
+        <div class="zzd" id="zSSd">–</div>
+      </div>
+      <div class="zz a4" id="zStS">
+        <div class="zzs" style="color:var(--amber);">STRONG SUPPLY</div>
+        <div class="zzr" id="zStSr">– / –</div>
+        <div class="zzd" id="zStSd">–</div>
+      </div>
+    </div>
+    <div class="znote" id="zNote" style="display:none;"></div>
+    <div class="fliplog" id="flipLogStatus" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ROW: Sentiment + Risk Gate + OI -->
+<div class="g3">
+  <div class="card">
+    <div class="ch"><span class="ct">Market sentiment</span>
+      <span class="badge" id="sentBadge" style="font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--muted);">–</span>
+    </div>
+    <div class="cb">
+      <div style="font-family:var(--mono);font-size:28px;font-weight:700;" id="sentScore">–</div>
+      <div style="height:6px;background:var(--bg3);border-radius:3px;margin:8px 0;">
+        <div id="sentFill" style="height:100%;border-radius:3px;width:50%;background:var(--amber);transition:width .8s;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);font-family:var(--mono);">
+        <span>-100</span><span>0</span><span>+100</span>
+      </div>
+      <div id="sentFactors" style="margin-top:10px;display:flex;flex-direction:column;gap:4px;max-height:140px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Risk gate</span>
+      <span class="badge" id="gateBadge" style="font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--muted);">–</span>
+    </div>
+    <div class="cb">
+      <div class="gc"><div class="gcl"><span>⚖</span> R:R ≥ 1:2</div><span class="gcr" id="grRR">–</span></div>
+      <div class="gc"><div class="gcl"><span>📊</span> Score ≥ 7</div><span class="gcr" id="grScore">–</span></div>
+      <div class="gc"><div class="gcl"><span>🕐</span> Market hours</div><span class="gcr" id="grHours">–</span></div>
+      <div class="gc"><div class="gcl"><span>📍</span> Zones submitted</div><span class="gcr" id="grZones">–</span></div>
+      <div class="gc"><div class="gcl"><span>💰</span> Budget OK</div><span class="gcr" id="grBudget">–</span></div>
+      <div class="gc"><div class="gcl"><span>📅</span> Expiry days</div><span class="gcr" id="grExpiry">–</span></div>
+      <div id="gateOverall" class="nogo">CHECKING...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">OI reference</span>
+      <span class="badge" id="oiBadge" style="font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:3px;background:rgba(255,255,255,.05);color:var(--muted);">–</span>
+    </div>
+    <div class="cb">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+        <div class="ci"><div class="cil">PCR (OI)</div><div class="civ" id="oiPcr">–</div></div>
+        <div class="ci"><div class="cil">Max Pain</div><div class="civ" id="oiMp">–</div></div>
+        <div class="ci"><div class="cil">OI Support</div><div class="civ" id="oiSup" style="color:var(--green)">–</div></div>
+        <div class="ci"><div class="cil">OI Resist.</div><div class="civ" id="oiRes" style="color:var(--red)">–</div></div>
+      </div>
+      <div style="padding:7px 9px;background:var(--bg3);border-radius:5px;border:1px solid var(--bd);
+                  font-size:10px;font-family:var(--mono);color:var(--muted);line-height:1.5;" id="oiSig">–</div>
+      <div style="margin-top:6px;font-size:9px;color:var(--muted);font-family:var(--mono);">
+        OI levels shown for reference only. Your manual zones take priority.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRADE LOG -->
+<div class="card">
+  <div class="ch">
+    <span class="ct">Trade log — today</span>
+    <span class="badge" id="tradeBadge" style="font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:3px;background:rgba(79,142,247,.12);color:var(--blue);border:1px solid rgba(79,142,247,.2);">0 TRADES</span>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="tbl">
+      <thead><tr>
+        <th>Time</th><th>Strike</th><th>Type</th>
+        <th>Entry ₹</th><th>Current ₹</th><th>SL ₹</th><th>Target ₹</th>
+        <th>Stage</th><th>Score</th><th>P&L</th><th>Status</th>
+      </tr></thead>
+      <tbody id="tradeBody">
+        <tr><td colspan="11" style="text-align:center;color:var(--muted);padding:20px;font-family:var(--mono);font-size:12px;">
+          Submit your zones first. Bot starts scanning after zones are submitted.
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<script>
+let selSent = 'NEUTRAL';
+
+// ── Clock ──────────────────────────────────────────────────────────
+function clock() {
+  const ist = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const p   = n => String(n).padStart(2,'0');
+  document.getElementById('clockEl').textContent =
+    `${p(ist.getHours())}:${p(ist.getMinutes())}:${p(ist.getSeconds())} IST`;
+  const open = ist.getDay()>=1 && ist.getDay()<=5 &&
+    (ist.getHours()>9||(ist.getHours()===9&&ist.getMinutes()>=15)) &&
+    (ist.getHours()<15||(ist.getHours()===15&&ist.getMinutes()<=30));
+  document.getElementById('mktDot').className = open?'dot':'dot off';
+  document.getElementById('mktLabel').textContent = open?'MARKET LIVE':'MARKET CLOSED';
+  document.getElementById('mktLabel').style.color = open?'var(--green)':'var(--muted)';
+  setGC('grHours', open, open?'PASS ✓':'FAIL ✗');
+}
+setInterval(clock,1000); clock();
+
+// ── Sentiment buttons ──────────────────────────────────────────────
+function setSent(s) {
+  selSent = s;
+  ['POSITIVE','NEUTRAL','NEGATIVE'].forEach(x => {
+    document.getElementById('btn'+(x==='NEGATIVE'?'Neg':x==='NEUTRAL'?'N':'P')).className =
+      'sbtn'+(x===s?' '+s:'');
+  });
+}
+setSent('NEUTRAL');
+
+// ── Submit zones + sentiment ───────────────────────────────────────
+async function submitAll() {
+  const data = {
+    strongest_demand: {
+      proximal: parseFloat(document.getElementById('sdProx').value)||0,
+      distal:   parseFloat(document.getElementById('sdDist').value)||0,
+    },
+    strong_demand: {
+      proximal: parseFloat(document.getElementById('strdProx').value)||0,
+      distal:   parseFloat(document.getElementById('strdDist').value)||0,
+    },
+    strongest_supply: {
+      proximal: parseFloat(document.getElementById('ssProx').value)||0,
+      distal:   parseFloat(document.getElementById('ssDist').value)||0,
+    },
+    strong_supply: {
+      proximal: parseFloat(document.getElementById('strsProx').value)||0,
+      distal:   parseFloat(document.getElementById('strsDist').value)||0,
+    },
+    zone_note:      document.getElementById('zoneNote').value,
+    sentiment:      selSent,
+    sentiment_note: document.getElementById('sentNote').value,
+    fii_buy:  parseFloat(document.getElementById('fiiBuy').value)  || 0,
+    fii_sell: parseFloat(document.getElementById('fiiSell').value) || 0,
+    dii_buy:  parseFloat(document.getElementById('diiBuy').value)  || 0,
+    dii_sell: parseFloat(document.getElementById('diiSell').value) || 0,
+  };
+
+  try {
+    const r = await fetch('/api/zones',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    });
+    const d = await r.json();
+    const el = document.getElementById('zoneStatus');
+    el.textContent = `✓ Submitted at ${d.time_submitted}`;
+    el.className = 'sub-status ok';
+    setGC('grZones', true, 'PASS ✓');
+    setTradingBadge('active', d.time_submitted);
+    fetchData();
+  } catch(e) {
+    document.getElementById('zoneStatus').textContent = '✗ Submit failed';
+  }
+}
+
+// ── Intraday flip ──────────────────────────────────────────────────
+async function sendFlip() {
+  const note = document.getElementById('flipNote').value.trim();
+  if (!note) return;
+  try {
+    await fetch('/api/flip',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({note})
+    });
+    const now = new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('flipLog').textContent = `[${now}] ${note}`;
+    document.getElementById('flipNote').value = '';
+  } catch(e) {}
+}
+
+// ── Fetch and render ───────────────────────────────────────────────
+async function fetchData() {
+  try {
+    const [ar, tr, ur] = await Promise.all([
+      fetch('/api/analysis'), fetch('/api/trades'), fetch('/api/usage')
+    ]);
+    const a = await ar.json();
+    const t = await tr.json();
+    const u = await ur.json();
+    render(a, t);
+    renderTradeLog(t);   // always runs regardless of analysis state
+    renderUsage(u);
+  } catch(e) { console.error(e); }
+}
+
+function renderUsage(u) {
+  if (!u || u.error) return;
+  set('uCallsToday', u.calls_today ?? '–');
+  set('uCostToday',  u.calls_today > 0 ? '₹' + (u.cost_today || 0).toFixed(2) : '₹0.00');
+  set('uCallsMonth', u.calls_month ?? '–');
+  set('uCostMonth',  u.calls_month > 0 ? '₹' + (u.cost_month || 0).toFixed(2) : '₹0.00');
+}
+
+function render(a, trades) {
+  if (!a || a.status === 'waiting') return;
+
+  if (a.status === 'WAITING_FOR_ZONES') {
+    document.getElementById('sigDec').textContent = '⏸ WAITING FOR YOUR ZONES';
+    document.getElementById('sigDec').style.color = 'var(--amber)';
+    document.getElementById('sigRsn').textContent = a.message || 'Please submit zones on dashboard';
+    setTradingBadge('disabled');
+    return;
+  }
+
+  if (a.status === 'WAITING_FOR_SUBMIT') {
+    document.getElementById('sigDec').textContent = '⏸ WAITING FOR SUBMIT';
+    document.getElementById('sigDec').style.color = 'var(--amber)';
+    document.getElementById('sigRsn').textContent = a.message || 'Click Submit Zones + Sentiment to start trading';
+    setTradingBadge('disabled');
+    return;
+  }
+
+  if (a.status === 'SCAN_PENDING') {
+    document.getElementById('sigDec').textContent = '⟳ ZONES RECEIVED — SCANNING';
+    document.getElementById('sigDec').style.color = 'var(--blue)';
+    document.getElementById('sigRsn').textContent = a.message || 'Zones submitted. Next scan in progress...';
+    // Still render zone panel below with the submitted zones
+    const mz2 = a.manual_zones || {};
+    const submitted2 = mz2.submitted;
+    if (submitted2) {
+      document.getElementById('zoneStatus').textContent = `✓ Submitted ${mz2.time_submitted || ''}`;
+      document.getElementById('zoneStatus').className = 'sub-status ok';
+      setGC('grZones', true, 'PASS ✓');
+      setBadge('zstatBadge', 'SUBMITTED TODAY', 'var(--green)');
+      const sd2 = mz2.strongest_demand || {}, strd2 = mz2.strong_demand || {};
+      const ss2 = mz2.strongest_supply || {}, strs2 = mz2.strong_supply || {};
+      const spot2 = a.spot || 0;
+      renderZone('zSD','zSDr','zSDd', sd2, spot2, false, 'demand');
+      renderZone('zStD','zStDr','zStDd', strd2, spot2, false, 'demand');
+      renderZone('zSS','zSSr','zSSd', ss2, spot2, false, 'supply');
+      renderZone('zStS','zStSr','zStSd', strs2, spot2, false, 'supply');
+      if (mz2.zone_note) { const zn=document.getElementById('zNote'); zn.style.display='block'; zn.textContent='📝 '+mz2.zone_note; }
+    }
+    return;
+  }
+
+  if (a.status === 'SIDEWAYS_NO_TRADE') {
+    document.getElementById('sigDec').textContent = '↔ SIDEWAYS — NO TRADE';
+    document.getElementById('sigDec').style.color = 'var(--amber)';
+    document.getElementById('sigRsn').textContent = a.sideways?.reason || 'Market is sideways. Theta protection active.';
+    return;
+  }
+
+  const spot = a.spot||0, vix=a.vix||0, pcr=a.pcr||0, mp=a.max_pain||0;
+  const dec  = a.decision||{}, sent=a.sentiment||{};
+  const gate = a.risk_gate||{}, mz=a.manual_zones||{};
+  const oi   = a.oi_sr||{};
+
+  // Ticker
+  set('tNifty', fmt(spot));
+  set('tVix',   (vix||0).toFixed(2));
+  set('tSup',   fmt(a.support), 'var(--green)');
+  set('tRes',   fmt(a.resistance), 'var(--red)');
+  set('tPcr',   (pcr||0).toFixed(3),
+    pcr>1.2?'var(--green)':pcr<0.8?'var(--red)':'var(--amber)');
+  set('tPcrS',  pcr>1.2?'BULLISH':pcr<0.8?'BEARISH':'NEUTRAL',
+    pcr>1.2?'var(--green)':pcr<0.8?'var(--red)':'var(--amber)');
+  set('tMp',    fmt(mp), 'var(--amber)');
+  set('tScans', a.scan_count||0);
+  set('tLastScan', a.timestamp?
+    new Date(a.timestamp).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'–');
+
+  // Premium Pulse
+  const pp = a.atm_premium_pulse || {};
+  if (pp.atm_strike) {
+    set('ppAtm', fmt(pp.atm_strike));
+    set('ppCeLtp', pp.ce_ltp ? '₹' + pp.ce_ltp.toFixed(1) : '–', 'var(--green)');
+    set('ppPeLtp', pp.pe_ltp ? '₹' + pp.pe_ltp.toFixed(1) : '–', 'var(--red)');
+    const ceCh = pp.ce_change || 0;
+    const peCh = pp.pe_change || 0;
+    set('ppCeChg',
+      ceCh === 0 ? '─ 0.0 pts' : (ceCh > 0 ? '▲ +' : '▼ ') + ceCh.toFixed(1) + ' pts',
+      ceCh > 0 ? 'var(--green)' : ceCh < 0 ? 'var(--red)' : 'var(--muted)');
+    set('ppPeChg',
+      peCh === 0 ? '─ 0.0 pts' : (peCh > 0 ? '▲ +' : '▼ ') + peCh.toFixed(1) + ' pts',
+      peCh > 0 ? 'var(--green)' : peCh < 0 ? 'var(--red)' : 'var(--muted)');
+    set('ppTime', 'updated ' + (pp.last_updated || '–'));
+  }
+
+  // Signal hero
+  const d = dec.decision||'WAIT';
+  const col = d==='BUY_CALL'?'var(--green)':d==='BUY_PUT'?'var(--red)':'var(--muted)';
+  set('sigDec', d==='BUY_CALL'?'▲ BUY CALL':d==='BUY_PUT'?'▼ BUY PUT':'⏸ WAIT', col);
+  document.getElementById('shero').style.borderColor =
+    d==='BUY_CALL'?'rgba(0,212,170,.3)':d==='BUY_PUT'?'rgba(255,77,109,.3)':'var(--bd)';
+  set('sigInst',   dec.instrument||'–');
+  set('sigRsn',    dec.primary_reason||'–');
+  set('sigEntry',  dec.entry_level?'₹'+fmt(dec.entry_level):'–');
+  set('sigSL',     dec.stop_loss?'₹'+fmt(dec.stop_loss):'–', 'var(--red)');
+  set('sigTgt',    dec.target?'₹'+fmt(dec.target):'–', 'var(--green)');
+  set('sigRW',     dec.risk_points&&dec.reward_points?
+    `${dec.risk_points}→${dec.reward_points} pts`:'–');
+  set('sigReasoning', dec.reasoning||dec.wait_reason||'Scanning...');
+  setBadge('sigConf', dec.confidence||'–',
+    {HIGH:'var(--green)',MODERATE:'var(--amber)',LOW:'var(--muted)'}[dec.confidence]||'var(--muted)');
+  setBadge('sigSc', `Score ${dec.trade_score||0}/17`,
+    (dec.trade_score||0)>=9?'var(--green)':(dec.trade_score||0)>=7?'var(--amber)':'var(--muted)');
+  setBadge('sigRR', `R:R ${dec.rr_ratio||'–'}`,
+    dec.rr_ratio&&dec.rr_ratio!=='N/A'?'var(--green)':'var(--muted)');
+
+  // Zone status
+  const sd  = mz.strongest_demand||{};
+  const strd= mz.strong_demand||{};
+  const ss  = mz.strongest_supply||{};
+  const strs= mz.strong_supply||{};
+  const submitted = mz.submitted;
+
+  setBadge('zstatBadge', submitted?'SUBMITTED TODAY':'NOT SUBMITTED',
+    submitted?'var(--green)':'var(--red)');
+  if (submitted) {
+    document.getElementById('zoneStatus').textContent = `✓ Submitted ${mz.time_submitted||''}`;
+    document.getElementById('zoneStatus').className = 'sub-status ok';
+    setGC('grZones', true, 'PASS ✓');
+    const ist = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+    const afterClose = ist.getHours() >= 15 && ist.getMinutes() >= 15;
+    setTradingBadge(afterClose ? 'closed' : 'active', mz.time_submitted);
+  } else {
+    setGC('grZones', false, 'FAIL ✗');
+    setTradingBadge('disabled');
+  }
+
+  const isGrey = mz.greyed_out;
+  renderZone('zSD','zSDr','zSDd', sd, spot, isGrey, 'demand');
+  renderZone('zStD','zStDr','zStDd', strd, spot, isGrey, 'demand');
+  renderZone('zSS','zSSr','zSSd', ss, spot, isGrey, 'supply');
+  renderZone('zStS','zStSr','zStSd', strs, spot, isGrey, 'supply');
+
+  if (mz.zone_note) {
+    const zn = document.getElementById('zNote');
+    zn.style.display='block';
+    zn.textContent = '📝 ' + mz.zone_note;
+  }
+  // Pre-fill FII/DII inputs if already submitted
+  if (mz.submitted) {
+    if (mz.fii_buy)  document.getElementById('fiiBuy').value  = mz.fii_buy;
+    if (mz.fii_sell) document.getElementById('fiiSell').value = mz.fii_sell;
+    if (mz.dii_buy)  document.getElementById('diiBuy').value  = mz.dii_buy;
+    if (mz.dii_sell) document.getElementById('diiSell').value = mz.dii_sell;
+  }
+  const flips = mz.active_flips||[];
+  if (flips.length > 0) {
+    const fl = document.getElementById('flipLogStatus');
+    fl.style.display='block';
+    fl.innerHTML = '⚡ Flip commands: ' + flips.map(f=>`[${f.time}] ${f.note}`).join(' | ');
+  }
+
+  // Sentiment
+  const sc = sent.score||0;
+  set('sentScore', `${sc>0?'+':''}${sc.toFixed(0)}`,
+    sc>=10?'var(--green)':sc<=-10?'var(--red)':'var(--amber)');
+  const fill = Math.min(100, Math.max(0,(sc+100)/2));
+  const sf = document.getElementById('sentFill');
+  sf.style.width = fill+'%';
+  sf.style.background = sc>=10?'var(--green)':sc<=-10?'var(--red)':'var(--amber)';
+  setBadge('sentBadge', sent.label||'–',
+    (sent.label||'').includes('BULL')?'var(--green)':
+    (sent.label||'').includes('BEAR')?'var(--red)':'var(--amber)');
+  document.getElementById('sentFactors').innerHTML =
+    (sent.factors||[]).map(f=>
+      `<div style="display:flex;gap:8px;padding:4px 7px;background:var(--bg3);border-radius:4px;border:1px solid var(--bd);">
+        <span style="font-size:10px;font-family:var(--mono);color:var(--muted);min-width:80px;">${f.factor}</span>
+        <span style="font-size:10px;font-family:var(--mono);font-weight:600;min-width:28px;color:${f.score>0?'var(--green)':f.score<0?'var(--red)':'var(--muted)'};">${f.score>0?'+':''}${f.score}</span>
+        <span style="font-size:10px;color:var(--muted);">${f.reason}</span>
+      </div>`
+    ).join('');
+
+  // Risk gate
+  const gc = gate.checks||{};
+  if(gc.rr)      setGC('grRR',     gc.rr.pass,     `${gc.rr.pass?'PASS ✓':'FAIL ✗'} ${gc.rr.value||''}`);
+  if(gc.score)   setGC('grScore',  gc.score.pass,   `${gc.score.pass?'PASS ✓':'FAIL ✗'} ${gc.score.value||''}`);
+  if(gc.budget)  setGC('grBudget', gc.budget.pass,  `${gc.budget.pass?'PASS ✓':'FAIL ✗'} ${gc.budget.value||''}`);
+  if(gc.expiry)  setGC('grExpiry', gc.expiry.pass,  `${gc.expiry.pass?'PASS ✓':'FAIL ✗'} ${gc.expiry.value||''}`);
+  const go = document.getElementById('gateOverall');
+  go.textContent = gate.go?'✓ ALL CHECKS — READY TO TRADE':`✗ BLOCKED — ${gate.reason||''}`;
+  go.className   = gate.go?'go':'nogo';
+  setBadge('gateBadge', gate.go?'GO':'NO-GO', gate.go?'var(--green)':'var(--red)');
+
+  // OI reference
+  set('oiPcr', (pcr||0).toFixed(3), pcr>1.2?'var(--green)':pcr<0.8?'var(--red)':'var(--amber)');
+  set('oiMp',  fmt(mp), 'var(--amber)');
+  set('oiSup', fmt((a.oi_sr||{}).strongest_support), 'var(--green)');
+  set('oiRes', fmt((a.oi_sr||{}).strongest_resistance), 'var(--red)');
+  const oiSigs = (a.oi_buildup?.signals||[]).join(' | ')||'No signal';
+  set('oiSig', oiSigs);
+  setBadge('oiBadge',
+    oiSigs.includes('BULLISH')?'BULLISH':oiSigs.includes('BEARISH')?'BEARISH':'NEUTRAL',
+    oiSigs.includes('BULLISH')?'var(--green)':oiSigs.includes('BEARISH')?'var(--red)':'var(--amber)');
+
+}
+
+function renderTradeLog(trades) {
+  const ts = (trades && trades.trades) ? trades.trades : [];
+  set('tradeBadge', `${ts.length} TRADE${ts.length!==1?'S':''}`);
+  document.getElementById('tradeBody').innerHTML = !ts.length ?
+    '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:20px;font-family:var(--mono);font-size:12px;">No trades today.</td></tr>' :
+    ts.map(t => {
+      const isFailed = t.status === 'FAILED';
+      const isOpen = t.status === 'OPEN';
+      const pnl    = parseFloat(isOpen ? (t.current_pnl_rs||0) : (t.pnl||t.pnl_rupees||0));
+      const pc     = pnl>0?'var(--green)':pnl<0?'var(--red)':'var(--muted)';
+      const sc2    = isFailed ? '#ff6b6b' :
+                     t.status==='TARGET_HIT_EXIT'||t.status?.includes('TARGET')?'var(--green)':
+                     t.status?.includes('SL')?'var(--red)':'var(--amber)';
+      const curPrem = t.current_premium ? parseFloat(t.current_premium) : null;
+      const entPrem = parseFloat(t.entry_premium || t.entry_price || 0);
+      const curColor = curPrem ? (curPrem >= entPrem ? 'var(--green)' : 'var(--red)') : '';
+      const curDisplay = isOpen && curPrem ? '~'+curPrem.toFixed(1) : '–';
+      const pnlDisplay = isOpen && pnl ? '~₹'+Math.round(pnl).toLocaleString('en-IN') :
+                         pnl ? '₹'+pnl.toLocaleString('en-IN') : '–';
+      const failedNote = isFailed
+        ? `<tr><td colspan="11" style="padding:4px 12px 8px;font-size:10px;color:#ff6b6b;font-family:var(--mono)">⚠ ORDER FAILED — ${(t.error||'').slice(0,120)}</td></tr>`
+        : '';
+      return `<tr style="${isFailed?'opacity:0.75;background:rgba(255,107,107,.04)':''}">
+        <td>${t.time||'–'}</td>
+        <td style="font-weight:600">${t.tradingsymbol||'–'}</td>
+        <td>${t.option_type==='CE'?'CALL':t.option_type==='PE'?'PUT':(t.option_type||'–')}</td>
+        <td>${t.entry_premium||t.entry_price||'–'}</td>
+        <td style="font-family:var(--mono);font-weight:600;color:${curColor}">${curDisplay}</td>
+        <td style="color:var(--red)">${t.initial_sl||t.sl_price||'–'}</td>
+        <td style="color:var(--green)">${t.initial_target||t.target_price||'–'}</td>
+        <td style="color:var(--amber)">${t.stage_reached||1}</td>
+        <td>${t.trade_score||'–'}</td>
+        <td style="color:${pc};font-weight:600">${pnlDisplay}</td>
+        <td><span class="chip" style="background:${sc2}22;color:${sc2};border:1px solid ${sc2}44">${t.status||'OPEN'}</span></td>
+      </tr>${failedNote}`;
+    }).join('');
+}
+
+function setTradingBadge(state, submittedAt) {
+  const badge    = document.getElementById('tradingBadge');
+  const icon     = document.getElementById('tradingBadgeIcon');
+  const title    = document.getElementById('tradingBadgeTitle');
+  const subtitle = document.getElementById('tradingBadgeSubtitle');
+  if (!badge) return;
+  if (state === 'active') {
+    badge.style.background   = 'rgba(0,212,170,.1)';
+    badge.style.borderColor  = 'rgba(0,212,170,.35)';
+    icon.textContent         = '🟢';
+    title.textContent        = 'TRADING ACTIVE';
+    title.style.color        = 'var(--green)';
+    subtitle.textContent     = `Bot will scan and trade until 3:15 PM today${submittedAt ? ' — Zones submitted at ' + submittedAt : ''}`;
+  } else if (state === 'closed') {
+    badge.style.background   = 'rgba(107,122,150,.1)';
+    badge.style.borderColor  = 'rgba(107,122,150,.3)';
+    icon.textContent         = '⬛';
+    title.textContent        = 'TRADING CLOSED FOR TODAY';
+    title.style.color        = 'var(--muted)';
+    subtitle.textContent     = 'Market closed. Submit fresh zones tomorrow morning.';
+  } else {
+    badge.style.background   = 'rgba(255,77,109,.1)';
+    badge.style.borderColor  = 'rgba(255,77,109,.35)';
+    icon.textContent         = '🔴';
+    title.textContent        = 'TRADING DISABLED';
+    title.style.color        = 'var(--red)';
+    subtitle.textContent     = 'Submit your zones and sentiment above to start trading today';
+  }
+}
+
+function renderZone(blockId, rangeId, distId, zone, spot, greyed, type) {
+  const block = document.getElementById(blockId);
+  const p = zone.proximal||0, d = zone.distal||0;
+  if (greyed) { block.className = block.className.replace(/\ba\d\b/,'') + ' grey'; }
+  if (p>0&&d>0) {
+    set(rangeId, `${fmt(p)} – ${fmt(d)}`, type==='demand'?'var(--green)':'var(--red)');
+    const dist = Math.abs(spot-p);
+    set(distId, spot>0?`${dist.toFixed(0)} pts from price`:'–');
+  } else {
+    set(rangeId, 'Not set', 'var(--muted)');
+    set(distId, '–');
+  }
+}
+
+function setGC(id, pass, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = pass?'var(--green)':'var(--red)';
+}
+function set(id, val, color) {
+  const el = document.getElementById(id); if(!el)return;
+  el.textContent=val; if(color)el.style.color=color;
+}
+function setBadge(id, text, color) {
+  const el = document.getElementById(id); if(!el)return;
+  el.textContent=text; if(color)el.style.color=color;
+}
+function fmt(n) {
+  return n?Number(n).toLocaleString('en-IN',{maximumFractionDigits:0}):'–';
+}
+
+async function fetchZerodhaBadge() {
+  try {
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    const badge = document.getElementById('zerodhaBadge');
+    const dot   = document.getElementById('zDot');
+    const lbl   = document.getElementById('zLabel');
+    if (d.zerodha_connected) {
+      badge.style.borderColor = 'rgba(0,212,170,.4)';
+      badge.style.background  = 'rgba(0,212,170,.1)';
+      badge.style.color       = 'var(--green)';
+      badge.style.pointerEvents = 'none';
+      dot.style.background    = 'var(--green)';
+      lbl.textContent         = 'ZERODHA ✓';
+    } else {
+      badge.style.borderColor = 'rgba(255,77,109,.4)';
+      badge.style.background  = 'rgba(255,77,109,.12)';
+      badge.style.color       = 'var(--red)';
+      badge.style.pointerEvents = 'auto';
+      dot.style.background    = 'var(--red)';
+      lbl.textContent         = 'ZERODHA ✕';
+    }
+  } catch(e) {}
+}
+
+fetchZerodhaBadge();
+setInterval(fetchZerodhaBadge, 15000);
+
+fetchData();
+setInterval(fetchData, 30000);
+
+function switchToPaper() {
+  window.location.href = '/paper';
+}
+
+async function downloadClaudeLog(btn) {
+  const orig = btn.textContent;
+  btn.textContent = '⏳ ...';
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/download_claude_log');
+    if (!r.ok) { alert('Failed to generate log'); return; }
+    const blob = await r.blob();
+    const cd = r.headers.get('Content-Disposition') || '';
+    const match = cd.match(/filename="?([^"]+)"?/);
+    const fname = match ? match[1] : 'claude_log.txt';
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch(e) { alert('Download failed: ' + e.message); }
+  finally { btn.textContent = orig; btn.disabled = false; }
+}
+
+async function downloadDaySummary() {
+  const btn = document.getElementById('dlBtn');
+  const orig = btn.textContent;
+  btn.textContent = '⏳ Generating...';
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/download_day_summary');
+    if (!r.ok) { alert('Failed to generate summary'); return; }
+    const blob = await r.blob();
+    const cd   = r.headers.get('Content-Disposition') || '';
+    const match = cd.match(/filename="?([^"]+)"?/);
+    const fname = match ? match[1] : 'niftybot_summary.txt';
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch(e) {
+    alert('Download failed: ' + e.message);
+  } finally {
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>

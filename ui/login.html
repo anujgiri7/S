@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NiftyBot — Zerodha Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0b0f1a;color:#e8edf5;font-family:-apple-system,sans-serif;
+     min-height:100vh;display:flex;flex-direction:column;align-items:center;
+     justify-content:center;padding:20px;}
+.card{background:#111827;border:1px solid rgba(255,255,255,.07);border-radius:14px;
+      padding:32px 28px;width:100%;max-width:400px;}
+.logo{font-family:'Courier New',monospace;font-size:13px;color:#00d4aa;font-weight:700;
+      margin-bottom:6px;}
+.subtitle{font-size:11px;color:#6b7a96;font-family:'Courier New',monospace;margin-bottom:24px;}
+.clock{font-family:'Courier New',monospace;font-size:22px;font-weight:700;color:#e8edf5;
+       text-align:center;margin-bottom:4px;}
+.date{font-size:11px;color:#6b7a96;font-family:'Courier New',monospace;
+      text-align:center;margin-bottom:24px;}
+.warn{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);
+      border-radius:8px;padding:12px 14px;font-size:12px;font-family:'Courier New',monospace;
+      color:#ff4d6d;margin-bottom:20px;display:none;}
+.btn{width:100%;padding:14px;background:#00d4aa;border:none;border-radius:8px;
+     color:#000;font-size:14px;font-weight:700;cursor:pointer;
+     font-family:'Courier New',monospace;letter-spacing:.03em;}
+.btn:hover{background:#00bfa0;}
+.btn:disabled{background:#1a2235;color:#6b7a96;cursor:not-allowed;}
+.status{margin-top:16px;font-size:12px;font-family:'Courier New',monospace;
+        color:#6b7a96;text-align:center;min-height:18px;}
+.back{display:block;text-align:center;margin-top:20px;font-size:11px;
+      font-family:'Courier New',monospace;color:#4f8ef7;text-decoration:none;}
+.back:hover{color:#6fa8ff;}
+.info{background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);
+      border-radius:8px;padding:12px 14px;font-size:11px;font-family:'Courier New',monospace;
+      color:#6b7a96;margin-bottom:20px;line-height:1.7;}
+.info b{color:#4f8ef7;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">NIFTYBOT ▸ GTF+AI</div>
+  <div class="subtitle">Morning Zerodha Token Refresh</div>
+
+  <div class="clock" id="clockEl">--:--:--</div>
+  <div class="date" id="dateEl">– IST</div>
+
+  <div class="warn" id="lateWarn">
+    ⚠️ It is past 9:15 AM. Market may already be open.<br>
+    Login quickly — token is needed for live data.
+  </div>
+
+  <div class="info">
+    <b>How it works:</b><br>
+    1. Tap the button below<br>
+    2. Log in with Zerodha credentials<br>
+    3. Enter your TOTP 6-digit code<br>
+    4. You'll be redirected back automatically<br>
+    5. Token saved — bot is ready to trade
+  </div>
+
+  <button class="btn" id="loginBtn" onclick="startLogin()">
+    Login with Zerodha
+  </button>
+  <div class="status" id="statusEl"></div>
+
+  <a href="/" class="back">← Back to Dashboard</a>
+</div>
+
+<script>
+function clock() {
+  const ist = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Kolkata'}));
+  const p   = n => String(n).padStart(2, '0');
+  document.getElementById('clockEl').textContent =
+    `${p(ist.getHours())}:${p(ist.getMinutes())}:${p(ist.getSeconds())}`;
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('dateEl').textContent =
+    `${days[ist.getDay()]}, ${ist.getDate()} ${months[ist.getMonth()]} ${ist.getFullYear()} IST`;
+  const late = ist.getHours() > 9 || (ist.getHours() === 9 && ist.getMinutes() >= 15);
+  document.getElementById('lateWarn').style.display = late ? 'block' : 'none';
+}
+setInterval(clock, 1000); clock();
+
+async function startLogin() {
+  const btn = document.getElementById('loginBtn');
+  const status = document.getElementById('statusEl');
+  btn.disabled = true;
+  btn.textContent = 'Fetching login URL...';
+  status.textContent = '';
+  try {
+    const r = await fetch('/api/zerodha_login_url');
+    const d = await r.json();
+    if (d.error) {
+      status.textContent = 'Error: ' + d.error;
+      status.style.color = '#ff4d6d';
+      btn.disabled = false;
+      btn.textContent = 'Login with Zerodha';
+      return;
+    }
+    status.textContent = 'Redirecting to Zerodha...';
+    status.style.color = '#00d4aa';
+    window.location.href = d.login_url;
+  } catch(e) {
+    status.textContent = 'Failed to fetch login URL. Is the bot running?';
+    status.style.color = '#ff4d6d';
+    btn.disabled = false;
+    btn.textContent = 'Login with Zerodha';
+  }
+}
+</script>
+</body>
+</html>
