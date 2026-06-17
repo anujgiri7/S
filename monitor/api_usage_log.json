@@ -1,0 +1,1066 @@
+[
+  {
+    "date": "2026-05-28",
+    "time": "11:35:25",
+    "input_tokens": 6787,
+    "output_tokens": 837,
+    "cost_rupees": 2.3245
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:35:37",
+    "input_tokens": 6793,
+    "output_tokens": 929,
+    "cost_rupees": 2.395
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:36:48",
+    "input_tokens": 6793,
+    "output_tokens": 760,
+    "cost_rupees": 2.2683
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:38:10",
+    "input_tokens": 6793,
+    "output_tokens": 786,
+    "cost_rupees": 2.2877
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:39:32",
+    "input_tokens": 6793,
+    "output_tokens": 819,
+    "cost_rupees": 2.3125
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:40:56",
+    "input_tokens": 6793,
+    "output_tokens": 880,
+    "cost_rupees": 2.3582
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:42:19",
+    "input_tokens": 6793,
+    "output_tokens": 849,
+    "cost_rupees": 2.335
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:43:40",
+    "input_tokens": 6793,
+    "output_tokens": 811,
+    "cost_rupees": 2.3065
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:45:04",
+    "input_tokens": 6793,
+    "output_tokens": 855,
+    "cost_rupees": 2.3395
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:46:28",
+    "input_tokens": 6793,
+    "output_tokens": 825,
+    "cost_rupees": 2.317
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:47:57",
+    "input_tokens": 6793,
+    "output_tokens": 1022,
+    "cost_rupees": 2.4647
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:49:18",
+    "input_tokens": 6793,
+    "output_tokens": 731,
+    "cost_rupees": 2.2465
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:50:42",
+    "input_tokens": 6793,
+    "output_tokens": 932,
+    "cost_rupees": 2.3973
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:52:04",
+    "input_tokens": 6793,
+    "output_tokens": 821,
+    "cost_rupees": 2.314
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:53:31",
+    "input_tokens": 6793,
+    "output_tokens": 856,
+    "cost_rupees": 2.3403
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:54:58",
+    "input_tokens": 6793,
+    "output_tokens": 1056,
+    "cost_rupees": 2.4903
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:56:27",
+    "input_tokens": 6793,
+    "output_tokens": 1129,
+    "cost_rupees": 2.545
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:57:51",
+    "input_tokens": 6793,
+    "output_tokens": 846,
+    "cost_rupees": 2.3327
+  },
+  {
+    "date": "2026-05-28",
+    "time": "11:59:11",
+    "input_tokens": 6793,
+    "output_tokens": 746,
+    "cost_rupees": 2.2578
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:00:35",
+    "input_tokens": 6793,
+    "output_tokens": 935,
+    "cost_rupees": 2.3995
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:01:59",
+    "input_tokens": 6793,
+    "output_tokens": 860,
+    "cost_rupees": 2.3433
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:03:19",
+    "input_tokens": 6793,
+    "output_tokens": 809,
+    "cost_rupees": 2.305
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:04:40",
+    "input_tokens": 6793,
+    "output_tokens": 765,
+    "cost_rupees": 2.272
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:06:05",
+    "input_tokens": 6793,
+    "output_tokens": 918,
+    "cost_rupees": 2.3868
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:07:26",
+    "input_tokens": 6793,
+    "output_tokens": 808,
+    "cost_rupees": 2.3043
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:08:50",
+    "input_tokens": 6793,
+    "output_tokens": 814,
+    "cost_rupees": 2.3087
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:10:12",
+    "input_tokens": 6793,
+    "output_tokens": 816,
+    "cost_rupees": 2.3102
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:11:31",
+    "input_tokens": 6793,
+    "output_tokens": 705,
+    "cost_rupees": 2.227
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:12:58",
+    "input_tokens": 6793,
+    "output_tokens": 994,
+    "cost_rupees": 2.4438
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:14:19",
+    "input_tokens": 6793,
+    "output_tokens": 784,
+    "cost_rupees": 2.2862
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:15:41",
+    "input_tokens": 6793,
+    "output_tokens": 782,
+    "cost_rupees": 2.2847
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:17:05",
+    "input_tokens": 6793,
+    "output_tokens": 828,
+    "cost_rupees": 2.3193
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:18:30",
+    "input_tokens": 6793,
+    "output_tokens": 943,
+    "cost_rupees": 2.4055
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:19:53",
+    "input_tokens": 6793,
+    "output_tokens": 913,
+    "cost_rupees": 2.383
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:21:17",
+    "input_tokens": 6793,
+    "output_tokens": 887,
+    "cost_rupees": 2.3635
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:22:39",
+    "input_tokens": 6793,
+    "output_tokens": 851,
+    "cost_rupees": 2.3365
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:24:01",
+    "input_tokens": 6793,
+    "output_tokens": 793,
+    "cost_rupees": 2.293
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:25:22",
+    "input_tokens": 6793,
+    "output_tokens": 820,
+    "cost_rupees": 2.3133
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:26:45",
+    "input_tokens": 6793,
+    "output_tokens": 821,
+    "cost_rupees": 2.314
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:28:12",
+    "input_tokens": 6793,
+    "output_tokens": 1042,
+    "cost_rupees": 2.4798
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:29:37",
+    "input_tokens": 6793,
+    "output_tokens": 899,
+    "cost_rupees": 2.3725
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:30:59",
+    "input_tokens": 6793,
+    "output_tokens": 822,
+    "cost_rupees": 2.3148
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:32:20",
+    "input_tokens": 6793,
+    "output_tokens": 790,
+    "cost_rupees": 2.2908
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:33:42",
+    "input_tokens": 6793,
+    "output_tokens": 755,
+    "cost_rupees": 2.2645
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:35:05",
+    "input_tokens": 6793,
+    "output_tokens": 851,
+    "cost_rupees": 2.3365
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:36:29",
+    "input_tokens": 6793,
+    "output_tokens": 879,
+    "cost_rupees": 2.3575
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:37:50",
+    "input_tokens": 6793,
+    "output_tokens": 730,
+    "cost_rupees": 2.2458
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:39:15",
+    "input_tokens": 6793,
+    "output_tokens": 855,
+    "cost_rupees": 2.3395
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:40:43",
+    "input_tokens": 6793,
+    "output_tokens": 969,
+    "cost_rupees": 2.425
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:42:08",
+    "input_tokens": 6793,
+    "output_tokens": 842,
+    "cost_rupees": 2.3297
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:43:41",
+    "input_tokens": 6777,
+    "output_tokens": 853,
+    "cost_rupees": 2.334
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:45:05",
+    "input_tokens": 6793,
+    "output_tokens": 830,
+    "cost_rupees": 2.3207
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:46:30",
+    "input_tokens": 6793,
+    "output_tokens": 880,
+    "cost_rupees": 2.3582
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:47:55",
+    "input_tokens": 6793,
+    "output_tokens": 827,
+    "cost_rupees": 2.3185
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:49:23",
+    "input_tokens": 6793,
+    "output_tokens": 861,
+    "cost_rupees": 2.344
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:50:54",
+    "input_tokens": 6793,
+    "output_tokens": 1182,
+    "cost_rupees": 2.5848
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:52:20",
+    "input_tokens": 6793,
+    "output_tokens": 897,
+    "cost_rupees": 2.371
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:53:42",
+    "input_tokens": 6793,
+    "output_tokens": 841,
+    "cost_rupees": 2.329
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:55:06",
+    "input_tokens": 6793,
+    "output_tokens": 813,
+    "cost_rupees": 2.308
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:56:31",
+    "input_tokens": 6793,
+    "output_tokens": 927,
+    "cost_rupees": 2.3935
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:58:00",
+    "input_tokens": 6793,
+    "output_tokens": 1068,
+    "cost_rupees": 2.4992
+  },
+  {
+    "date": "2026-05-28",
+    "time": "12:59:22",
+    "input_tokens": 6793,
+    "output_tokens": 800,
+    "cost_rupees": 2.2983
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:00:44",
+    "input_tokens": 6793,
+    "output_tokens": 835,
+    "cost_rupees": 2.3245
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:02:08",
+    "input_tokens": 6793,
+    "output_tokens": 909,
+    "cost_rupees": 2.38
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:03:30",
+    "input_tokens": 6793,
+    "output_tokens": 853,
+    "cost_rupees": 2.338
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:04:58",
+    "input_tokens": 6793,
+    "output_tokens": 961,
+    "cost_rupees": 2.419
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:06:20",
+    "input_tokens": 6793,
+    "output_tokens": 752,
+    "cost_rupees": 2.2622
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:07:45",
+    "input_tokens": 6793,
+    "output_tokens": 872,
+    "cost_rupees": 2.3523
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:09:09",
+    "input_tokens": 6793,
+    "output_tokens": 801,
+    "cost_rupees": 2.299
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:10:34",
+    "input_tokens": 6793,
+    "output_tokens": 983,
+    "cost_rupees": 2.4355
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:11:59",
+    "input_tokens": 6793,
+    "output_tokens": 911,
+    "cost_rupees": 2.3815
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:13:22",
+    "input_tokens": 6793,
+    "output_tokens": 787,
+    "cost_rupees": 2.2885
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:14:46",
+    "input_tokens": 6793,
+    "output_tokens": 905,
+    "cost_rupees": 2.377
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:16:13",
+    "input_tokens": 6793,
+    "output_tokens": 1050,
+    "cost_rupees": 2.4858
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:17:40",
+    "input_tokens": 6793,
+    "output_tokens": 1061,
+    "cost_rupees": 2.494
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:19:05",
+    "input_tokens": 6793,
+    "output_tokens": 898,
+    "cost_rupees": 2.3718
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:20:30",
+    "input_tokens": 6793,
+    "output_tokens": 897,
+    "cost_rupees": 2.371
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:21:53",
+    "input_tokens": 6793,
+    "output_tokens": 866,
+    "cost_rupees": 2.3478
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:23:15",
+    "input_tokens": 6793,
+    "output_tokens": 780,
+    "cost_rupees": 2.2832
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:24:43",
+    "input_tokens": 6793,
+    "output_tokens": 1081,
+    "cost_rupees": 2.509
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:26:04",
+    "input_tokens": 6793,
+    "output_tokens": 781,
+    "cost_rupees": 2.284
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:27:26",
+    "input_tokens": 6793,
+    "output_tokens": 824,
+    "cost_rupees": 2.3163
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:28:50",
+    "input_tokens": 6793,
+    "output_tokens": 878,
+    "cost_rupees": 2.3567
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:40:47",
+    "input_tokens": 6793,
+    "output_tokens": 840,
+    "cost_rupees": 2.3283
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:42:11",
+    "input_tokens": 6793,
+    "output_tokens": 922,
+    "cost_rupees": 2.3898
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:44:45",
+    "input_tokens": 6793,
+    "output_tokens": 977,
+    "cost_rupees": 2.431
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:46:07",
+    "input_tokens": 6793,
+    "output_tokens": 819,
+    "cost_rupees": 2.3125
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:47:28",
+    "input_tokens": 6793,
+    "output_tokens": 837,
+    "cost_rupees": 2.326
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:48:50",
+    "input_tokens": 6793,
+    "output_tokens": 804,
+    "cost_rupees": 2.3013
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:50:10",
+    "input_tokens": 6793,
+    "output_tokens": 771,
+    "cost_rupees": 2.2765
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:51:32",
+    "input_tokens": 6793,
+    "output_tokens": 803,
+    "cost_rupees": 2.3005
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:52:55",
+    "input_tokens": 6793,
+    "output_tokens": 902,
+    "cost_rupees": 2.3748
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:54:21",
+    "input_tokens": 6793,
+    "output_tokens": 934,
+    "cost_rupees": 2.3988
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:55:47",
+    "input_tokens": 6793,
+    "output_tokens": 966,
+    "cost_rupees": 2.4227
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:57:13",
+    "input_tokens": 6793,
+    "output_tokens": 1035,
+    "cost_rupees": 2.4745
+  },
+  {
+    "date": "2026-05-28",
+    "time": "13:58:38",
+    "input_tokens": 6793,
+    "output_tokens": 889,
+    "cost_rupees": 2.365
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:00:00",
+    "input_tokens": 6793,
+    "output_tokens": 806,
+    "cost_rupees": 2.3028
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:01:23",
+    "input_tokens": 6793,
+    "output_tokens": 851,
+    "cost_rupees": 2.3365
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:02:48",
+    "input_tokens": 6793,
+    "output_tokens": 954,
+    "cost_rupees": 2.4138
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:04:13",
+    "input_tokens": 6793,
+    "output_tokens": 950,
+    "cost_rupees": 2.4108
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:05:35",
+    "input_tokens": 6793,
+    "output_tokens": 823,
+    "cost_rupees": 2.3155
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:07:00",
+    "input_tokens": 6793,
+    "output_tokens": 838,
+    "cost_rupees": 2.3268
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:08:23",
+    "input_tokens": 6793,
+    "output_tokens": 901,
+    "cost_rupees": 2.374
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:09:45",
+    "input_tokens": 6793,
+    "output_tokens": 808,
+    "cost_rupees": 2.3043
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:11:10",
+    "input_tokens": 6793,
+    "output_tokens": 893,
+    "cost_rupees": 2.368
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:12:33",
+    "input_tokens": 6793,
+    "output_tokens": 810,
+    "cost_rupees": 2.3058
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:13:54",
+    "input_tokens": 6793,
+    "output_tokens": 805,
+    "cost_rupees": 2.302
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:15:15",
+    "input_tokens": 6793,
+    "output_tokens": 768,
+    "cost_rupees": 2.2743
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:16:37",
+    "input_tokens": 6793,
+    "output_tokens": 788,
+    "cost_rupees": 2.2893
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:17:58",
+    "input_tokens": 6793,
+    "output_tokens": 754,
+    "cost_rupees": 2.2637
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:19:20",
+    "input_tokens": 6793,
+    "output_tokens": 807,
+    "cost_rupees": 2.3035
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:20:50",
+    "input_tokens": 6793,
+    "output_tokens": 1176,
+    "cost_rupees": 2.5802
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:22:10",
+    "input_tokens": 6793,
+    "output_tokens": 751,
+    "cost_rupees": 2.2615
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:23:33",
+    "input_tokens": 6793,
+    "output_tokens": 852,
+    "cost_rupees": 2.3373
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:24:55",
+    "input_tokens": 6793,
+    "output_tokens": 835,
+    "cost_rupees": 2.3245
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:26:19",
+    "input_tokens": 6793,
+    "output_tokens": 933,
+    "cost_rupees": 2.398
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:27:40",
+    "input_tokens": 6793,
+    "output_tokens": 792,
+    "cost_rupees": 2.2923
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:29:01",
+    "input_tokens": 6793,
+    "output_tokens": 778,
+    "cost_rupees": 2.2818
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:30:25",
+    "input_tokens": 6793,
+    "output_tokens": 849,
+    "cost_rupees": 2.335
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:31:47",
+    "input_tokens": 6793,
+    "output_tokens": 797,
+    "cost_rupees": 2.296
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:33:10",
+    "input_tokens": 6793,
+    "output_tokens": 852,
+    "cost_rupees": 2.3373
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:34:35",
+    "input_tokens": 6793,
+    "output_tokens": 961,
+    "cost_rupees": 2.419
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:36:01",
+    "input_tokens": 6793,
+    "output_tokens": 1049,
+    "cost_rupees": 2.485
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:37:22",
+    "input_tokens": 6793,
+    "output_tokens": 763,
+    "cost_rupees": 2.2705
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:38:44",
+    "input_tokens": 6793,
+    "output_tokens": 881,
+    "cost_rupees": 2.359
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:40:08",
+    "input_tokens": 6793,
+    "output_tokens": 878,
+    "cost_rupees": 2.3567
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:41:32",
+    "input_tokens": 6793,
+    "output_tokens": 934,
+    "cost_rupees": 2.3988
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:42:55",
+    "input_tokens": 6793,
+    "output_tokens": 843,
+    "cost_rupees": 2.3305
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:44:16",
+    "input_tokens": 6793,
+    "output_tokens": 797,
+    "cost_rupees": 2.296
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:45:36",
+    "input_tokens": 6793,
+    "output_tokens": 752,
+    "cost_rupees": 2.2622
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:47:03",
+    "input_tokens": 6793,
+    "output_tokens": 989,
+    "cost_rupees": 2.44
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:48:23",
+    "input_tokens": 6793,
+    "output_tokens": 811,
+    "cost_rupees": 2.3065
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:49:46",
+    "input_tokens": 6793,
+    "output_tokens": 796,
+    "cost_rupees": 2.2953
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:51:07",
+    "input_tokens": 6793,
+    "output_tokens": 810,
+    "cost_rupees": 2.3058
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:52:29",
+    "input_tokens": 6793,
+    "output_tokens": 834,
+    "cost_rupees": 2.3237
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:53:57",
+    "input_tokens": 6793,
+    "output_tokens": 909,
+    "cost_rupees": 2.38
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:55:18",
+    "input_tokens": 6793,
+    "output_tokens": 852,
+    "cost_rupees": 2.3373
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:56:38",
+    "input_tokens": 6793,
+    "output_tokens": 758,
+    "cost_rupees": 2.2668
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:57:56",
+    "input_tokens": 6793,
+    "output_tokens": 691,
+    "cost_rupees": 2.2165
+  },
+  {
+    "date": "2026-05-28",
+    "time": "14:59:17",
+    "input_tokens": 6793,
+    "output_tokens": 713,
+    "cost_rupees": 2.233
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:00:38",
+    "input_tokens": 6793,
+    "output_tokens": 754,
+    "cost_rupees": 2.2637
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:01:54",
+    "input_tokens": 6793,
+    "output_tokens": 603,
+    "cost_rupees": 2.1505
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:03:13",
+    "input_tokens": 6793,
+    "output_tokens": 671,
+    "cost_rupees": 2.2015
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:04:31",
+    "input_tokens": 6793,
+    "output_tokens": 665,
+    "cost_rupees": 2.197
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:05:53",
+    "input_tokens": 6793,
+    "output_tokens": 733,
+    "cost_rupees": 2.248
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:07:10",
+    "input_tokens": 6793,
+    "output_tokens": 613,
+    "cost_rupees": 2.158
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:08:27",
+    "input_tokens": 6793,
+    "output_tokens": 604,
+    "cost_rupees": 2.1513
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:09:46",
+    "input_tokens": 6793,
+    "output_tokens": 665,
+    "cost_rupees": 2.197
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:11:02",
+    "input_tokens": 6793,
+    "output_tokens": 589,
+    "cost_rupees": 2.14
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:12:18",
+    "input_tokens": 6793,
+    "output_tokens": 526,
+    "cost_rupees": 2.0928
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:13:35",
+    "input_tokens": 6793,
+    "output_tokens": 565,
+    "cost_rupees": 2.122
+  },
+  {
+    "date": "2026-05-28",
+    "time": "15:14:52",
+    "input_tokens": 6793,
+    "output_tokens": 612,
+    "cost_rupees": 2.1572
+  }
+]

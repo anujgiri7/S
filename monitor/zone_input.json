@@ -1,0 +1,30 @@
+{
+  "date": "2026-05-28",
+  "time_submitted": "11:35",
+  "submitted": true,
+  "strongest_demand": {
+    "proximal": 23650,
+    "distal": 23550
+  },
+  "strong_demand": {
+    "proximal": 23700,
+    "distal": 23650
+  },
+  "strongest_supply": {
+    "proximal": 24000,
+    "distal": 24098
+  },
+  "strong_supply": {
+    "proximal": 0,
+    "distal": 0
+  },
+  "zone_note": "do by yourself",
+  "sentiment": "NEUTRAL",
+  "sentiment_note": "",
+  "fii_buy": 0.0,
+  "fii_sell": 0.0,
+  "fii_net": 0.0,
+  "dii_buy": 0.0,
+  "dii_sell": 0.0,
+  "dii_net": 0.0
+}
